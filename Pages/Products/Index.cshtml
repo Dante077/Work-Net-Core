@@ -1,0 +1,48 @@
+﻿@page
+@using HomeWork1.Helpers
+@model HomeWork1.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Список товаров";
+}
+@{
+    <div class="mt-4">
+        <h2>Товары</h2>
+
+        <div class="row">
+            <div class="col-12">
+                @TempData["Response"]
+            </div>
+            <div class="col-12 mb-3">
+                <a href="/Products/Create">Добавить товар</a>
+            </div>
+            <div class="col-12">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Наименование</th>
+                            <th scope="col">Код</th>
+                            <th scope="col">Цена</th>
+                            <th scope="col">Категория</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in FakeDatabase._products)
+                        {
+                            <tr>
+                                <th scope="row">@product.Id</th>
+                                <td>@product.Name</td>
+                                <td>@product.Code</td>
+                                <td>@product.Price</td>
+                                <td>@product.Category</td>
+                                <td><a href="/Products/EditClass?Id=@product.Id">Редактировать</a></td>
+                                <td><a href="/Products/Delete?Id=@product.Id">Удалить</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,36 @@
+﻿@page
+@model HomeWork1.Pages.Products.DeleteModel
+@{
+    ViewData["Title"] = "Удаление товара";
+}
+@{
+    <div class="mt-4">
+        <h2>Удаление товара</h2>
+
+        <div class="row">
+            <div class="col-12">
+                @TempData["Response"]
+            </div>
+            <div class="col-12">
+                <p>Вы действительно хотите удалить этот товар?</p>
+                <div>
+                    <strong>Название:</strong> @Model.ProductToDelete.Name
+                </div>
+                <div>
+                    <strong>Код:</strong> @Model.ProductToDelete.Code
+                </div>
+                <div>
+                    <strong>Цена:</strong> @Model.ProductToDelete.Price
+                </div>
+
+                <form method="post">
+                    <input type="hidden" asp-for="ProductToDelete.Id" />
+                    <div class="field">
+                        <button type="submit" class="btn btn-danger">Да, удалить</button>
+                        <a href="/Products/Index" class="btn btn-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}
